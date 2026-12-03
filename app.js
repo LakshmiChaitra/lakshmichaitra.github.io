@@ -16,7 +16,7 @@ const flowerLines = [
  'A 3D adventure through four connected realms.'
 ];
 const projectPreviews=['hupp.svg','stack-space.jpg','quantum.png','persona.png','speech.png','dochat.png','freelancing.svg','castle.png'];
-projectGrid.innerHTML = PROJECTS.map((project,index) => `<button type="button" class="cc-project" data-project="${index}" aria-label="Open ${esc(shortNames[index])} project flower"><span class="project-visual" aria-hidden="true"><span class="preview-topline"><span>${String(index+1).padStart(2,'0')} / ${index===0?'RESEARCH OVERVIEW':'PROJECT PREVIEW'}</span><span>↗</span></span><img src="assets/project-previews/${projectPreviews[index]}" alt="" loading="lazy" width="1200" height="720"><span class="preview-open">Explore project ↗</span></span><span class="cc-small"><span class="project-emoji" aria-hidden="true">${project.emoji}</span> ${esc(project.label)}</span><h3>${esc(shortNames[index])}</h3><p>${esc(project.kind)}</p></button>`).join('');
+projectGrid.innerHTML = PROJECTS.map((project,index) => `<button type="button" class="cc-project" data-project="${index}" aria-label="Open ${esc(shortNames[index])} project flower"><span class="project-visual" aria-hidden="true"><span class="preview-topline"><span>${String(index+1).padStart(2,'0')} / ${index===0?'RESEARCH OVERVIEW':'PROJECT PREVIEW'}</span><span>↗</span></span><img src="../assets/project-previews/${projectPreviews[index]}" alt="" loading="lazy" width="1200" height="720"><span class="preview-open">Explore project ↗</span></span><span class="cc-small"><span class="project-emoji" aria-hidden="true">${project.emoji}</span> ${esc(project.label)}</span><h3>${esc(shortNames[index])}</h3><p>${esc(project.kind)}</p></button>`).join('');
 let lastProjectTrigger = null;
 let activeProjectIndex = null;
 function showProject(index, trigger, preservePosition = false) {
@@ -114,7 +114,7 @@ function applyTheme() {
  if(effectsReady)renderSparks();
 }
 applyTheme();
-function switchMode(){night=!night;applyTheme();try{localStorage.setItem('chaitra-portfolio-mode-v3',night?'professional':'pastel');}catch{}}
+function switchMode(){window.location.assign(new URL('../',window.location.href).href);}
 themeToggle.addEventListener('click',switchMode);
 document.querySelector('#mode-prompt').addEventListener('click',switchMode);
 let surpriseIndex=0;

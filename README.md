@@ -1,45 +1,57 @@
-# Chaitra — Sticker Club portfolio
+# P. Lakshmi Chaitra — research portfolio
 
-A static portfolio built around the approved Sticker Club design: a dotted pastel background, pink highlighted title, surprise sticker, and star trails and click bursts. Each of the seven project cards dissolves into 45 sparkles that gather into a five-petal flower. The centre matches the selected card and contains a short project introduction; expandable notes below retain the full description, tools, and supplied source links.
+Original, research-first static portfolio for AI/ML internship applications. Warm paper, humanist sans typography, project-specific technical diagrams and an interactive parity-check study inside the Quantum case study. No framework, package install, analytics, hosted backend or runtime build dependency.
 
 ## Preview
 
-Run `python3 -m http.server 8080` in this folder, then visit http://localhost:8080.
+From this repository:
 
-There is no build step. GitHub Pages can publish the repository root directly.
+```sh
+python3 -m http.server 8770 --bind 127.0.0.1
+```
 
-## Content
+Open [the homepage](http://127.0.0.1:8770/). The research portfolio is the default. The original Fun vibe is at `/playground/`, with its basic information, flowers, original styles, scripts and assets. Header controls switch between the two presentations. Opening the root always shows Professional; stale legacy preferences cannot open the retired professional design.
 
-`content.js` preserves the site’s eight projects, one experience entry, seven skill groups, five training programs, eight certificates and two education records. The updated resume is at `Lakshmi_Chaitra_Resume.pdf`. SmartSpend was removed at the owner’s request. No new claims, credential links or dates have been invented. The separate writing-system demonstration was removed at the owner’s request.
+## Edit and validate
 
-Casual (Fun) is the default presentation. Visitors can switch to Professional, and their choice is remembered using the v3 preference.
+Project content and page templates live in `scripts/build.py`. It generates the homepage and seven independent case-study pages. Edit that source, then regenerate:
 
-`app.js` renders the sections, opens project flowers, toggles full project notes, and handles theme and sparkle preferences. Escape and the back button return to the project cards. All content remains visible if scroll animation is unavailable. Reduced-motion preferences disable decorative motion and sparkles. Star effects clean up after themselves and are capped at 90 simultaneous animations.
+```sh
+python3 scripts/build.py
+python3 scripts/check_site.py
+node --check research.js
+```
 
-The contact form retains the existing email-app fallback. It does not deliver a message automatically. Visitors review and send the prepared message in their own email app. Direct delivery remains optional through the existing Web3Forms configuration.
+The output is checked in: hosting needs no Python or Node. The site checker validates route/file/fragment resolution, unique IDs, semantic landmarks, metadata, resume integrity, local runtime dependencies and deterministic generation. JavaScript only enhances mobile navigation and the parity experiment; case studies and core navigation are static HTML.
 
-## Files
+## Files changed by the redesign
 
-- `index.html`: structure and all existing sections
-- `content.js`: original portfolio records and configuration
-- `styles.css`: original section foundation plus approved Sticker Club design
-- `app.js`: interactions and section rendering
-- `favicon.svg`: flower mark
-- `Lakshmi_Chaitra_Resume.pdf`: updated resume
-- `.nojekyll`: plain static GitHub Pages publishing
+| File | Purpose |
+| --- | --- |
+| `index.html` | Research homepage; generated |
+| `research.css` | Original responsive design and print/reduced-motion rules |
+| `research.js` | Accessible menu and real XOR parity-check experiment |
+| `projects/*/index.html` | Seven static case studies; generated |
+| `assets/research/favicon.svg` | New letter mark |
+| `assets/research/social.png` | Original 1200 × 630 social card |
+| `playground/index.html` | Original Fun presentation, with a Professional switch and shared legacy assets |
+| `Lakshmi_Chaitra_Resume.pdf` | Latest supplied AI/ML intern resume, 30 November 2026; unchanged contents |
+| `scripts/build.py` | Content, diagrams and static page generator |
+| `scripts/check_site.py` | Hosting/content contract checks |
+| `CONTENT_CHECKLIST.md` | Missing research evidence and resume discrepancies |
+| `REDESIGN_REVIEW.md` | Design, evidence sources and validation record |
+| `sitemap.xml` | Research pages for crawlers |
 
-Local demo revision: both modes call the section “My projects.” The window’s Focus view button expands it into a native modal dialog. Back to playground or Escape restores its exact position. The dialog traps keyboard focus and the background cannot scroll. This revision is pending client review and has not been published.
+Legacy styles/scripts/assets and `.nojekyll` remain available. Their settings affect only the playful page. The research homepage does not load the legacy animations or external fonts.
 
-Ocean Studio demo: `ocean.css` adds professional typography, an ocean background, floating stickers and image-led project cards. Five previews are screenshots captured from the owner’s linked live projects; HUPP-LID uses a labelled conceptual research diagram. Casual hides these previews and retains its original layout.
+## Publish after approval
 
-Final default: first visits open Casual pastel mode. Professional uses the wave ribbon and only moves its background in direct response to cursor movement. The availability sticker reads “open to internships” with no arrow; duplicate availability text is hidden in Professional. `?hero=caustics` remains an optional alternate preview.
+Development is on `portfolio-redesign`. Local build and preview commands never publish; pushing the approved result to `main` triggers the existing GitHub Pages deployment.
 
-Sparkles are enabled in both modes (unless the visitor switches them off or requests reduced motion). Professional uses cyan/sea-blue trails and 30-particle click bursts. The sparkle layer follows the project dialog so effects stay visible in focus view.
+1. Review the preview and `CONTENT_CHECKLIST.md`, especially the resume discrepancies.
+2. Commit the reviewed changes on `portfolio-redesign` and push that branch.
+3. Open a pull request against the repository's production branch and review its full diff.
+4. Merge only after approval. Keep the existing GitHub Pages source set to the repository root; `.nojekyll` and directory-based `index.html` routes preserve static hosting.
+5. Verify the root, a directly opened project URL, `/playground/` and the resume download on the published domain.
 
-Professional background now defaults to Glass Layers, with the decorative orb removed. Casual remains the first-visit default. Background comparisons are available only through explicit `?background=aurora&compare=1` previews; normal visitors see no demo controls. Cyan sparkles and cursor-driven background motion remain enabled.
-
-Mode discovery: the pastel theme is labelled Fun. A header sticker reads “Want a professional vibe?” above the Professional button; Professional shows “Want a fun vibe?” above Fun. Both the sticker and button toggle modes. Fun remains the first-visit default and saved preferences still work.
-
-Freelancing showcases responsive websites for academies and boutiques, with a live Fashion Queen Collections link. Midnight Castle has its own Game project card in both Fun and Professional modes.
-
-Stack Space is featured after HUPP-LID in both Fun and Professional modes. Its entry includes an app screenshot, live GitHub Pages link, source repository link, Flutter/Dart stack, tested features and the browser-local storage scope.
+Do not switch Pages to the preview branch as a substitute for review. No DNS, Pages, production-branch or deployment settings have been changed.
