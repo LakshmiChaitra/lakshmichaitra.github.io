@@ -1,0 +1,112 @@
+[
+  [
+    "01",
+    "Programming",
+    [
+      "Python",
+      "SQL",
+      "Java",
+      "C",
+      "R",
+      "JavaScript"
+    ]
+  ],
+  [
+    "02",
+    "AI & machine learning",
+    [
+      "NLP",
+      "LLMs",
+      "Generative AI",
+      "Deep Learning",
+      "Prompt Engineering",
+      "Transformers",
+      "RAG",
+      "BiLSTM",
+      "Classification",
+      "K-Means",
+      "Statistical analysis",
+      "Recommendation systems"
+    ]
+  ],
+  [
+    "03",
+    "Modelling & data",
+    [
+      "PyTorch",
+      "Scikit-learn",
+      "XGBoost",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "TF-IDF"
+    ]
+  ],
+  [
+    "04",
+    "Retrieval & speech",
+    [
+      "FAISS",
+      "Embeddings",
+      "BM25",
+      "Document chunking",
+      "Whisper",
+      "PDF.js",
+      "Transformers.js"
+    ]
+  ],
+  [
+    "05",
+    "Web & app development",
+    [
+      "HTML / CSS",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Flutter",
+      "Three.js",
+      "Responsive design",
+      "Web Workers",
+      "Web Audio API",
+      "WebAssembly"
+    ]
+  ],
+  [
+    "06",
+    "APIs & storage",
+    [
+      "FastAPI",
+      "Flask",
+      "Streamlit",
+      "REST APIs",
+      "SQLite",
+      "IndexedDB"
+    ]
+  ],
+  [
+    "07",
+    "Developer tools & deployment",
+    [
+      "Git",
+      "GitHub",
+      "Linux",
+      "Docker · basics",
+      "GitHub Pages",
+      "Render",
+      "Vercel",
+      "AWS · exposure",
+      "Azure ML · exposure"
+    ]
+  ],
+  [
+    "08",
+    "Design & creative tools",
+    [
+      "Figma",
+      "Canva",
+      "UI design",
+      "Google Flow",
+      "Veo"
+    ]
+  ]
+]

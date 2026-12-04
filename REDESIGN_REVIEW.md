@@ -68,3 +68,9 @@ The owner authorised publication after requesting a plain Professional homepage 
 - Removed the archive base URL so Fun anchors remain within Fun. Prefixes keep its shared scripts, styles, images and resume accessible.
 - Verified both switches, Fun section navigation and five-petal project opening on desktop and phone. Professional has no horizontal overflow at 390px and 320px; Fun flower view has no horizontal overflow at 390px. Professional console had no errors or warnings.
 - Owner explicitly authorised push and deployment after this refinement.
+
+## Selected Ink homepage — 4 December 2026
+
+The owner selected demo 3 and requested a slightly larger name. The root now uses the navy, centred Ink introduction. Name size is 32px on desktop and 26px on phone (previous demo: 21px/19px). All eight broader skills groups are included from the existing portfolio inventory, with Docker basics and AWS/Azure exposure retained as qualifiers. The abbreviated toolkit was removed from About to avoid duplication. Case studies and the original Fun view remain available.
+
+Static checks pass. Browser DOM checks confirmed eight groups and no horizontal overflow at 1280px or 390px. Browser automation became unstable during an additional menu interaction, so that interaction was not counted as a new passing check; the menu script and Fun interactions are unchanged from the previously tested version.

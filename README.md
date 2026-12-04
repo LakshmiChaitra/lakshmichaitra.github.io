@@ -1,6 +1,6 @@
 # P. Lakshmi Chaitra — research portfolio
 
-Original, research-first static portfolio for AI/ML internship applications. Warm paper, humanist sans typography, project-specific technical diagrams and an interactive parity-check study inside the Quantum case study. No framework, package install, analytics, hosted backend or runtime build dependency.
+Original, research-first static portfolio for AI/ML internship applications. Selected Ink homepage with a navy, centred introduction and a larger name, warm paper case studies, humanist sans typography, project-specific technical diagrams and an interactive parity-check study inside the Quantum case study. No framework, package install, analytics, hosted backend or runtime build dependency.
 
 ## Preview
 
@@ -29,6 +29,8 @@ The output is checked in: hosting needs no Python or Node. The site checker vali
 | File | Purpose |
 | --- | --- |
 | `index.html` | Research homepage; generated |
+| `ink.css` | Selected option 3 homepage and expanded skills styling |
+| `content/skills.json` | Eight groups of skills, with basics/exposure labelled |
 | `research.css` | Original responsive design and print/reduced-motion rules |
 | `research.js` | Accessible menu and real XOR parity-check experiment |
 | `projects/*/index.html` | Seven static case studies; generated |
