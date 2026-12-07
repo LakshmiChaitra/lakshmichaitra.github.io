@@ -428,3 +428,5 @@ html { color-scheme: dark; }
  #cc-cute .cc-flower-heart h3 { font-size:21px; }
  #cc-cute .cc-flower-heart p { font-size:11px; }
 }
+
+.fun-experiments-heading{grid-column:1/-1;padding:24px 5px 7px}.fun-experiments-heading p{font-size:clamp(1.1rem,2vw,1.5rem);font-weight:600;margin:0;letter-spacing:-.025em}

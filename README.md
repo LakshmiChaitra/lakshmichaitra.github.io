@@ -60,7 +60,7 @@ Do not switch Pages to the preview branch as a substitute for review. No DNS, Pa
 
 ## Professional background and project videos
 
-The Background navigation opens About & education, Experience, Training and Certifications. `content/credentials.json` retains three experience entries, three training programmes and eight certifications/learning activities. The supplied challenge and job-simulation names are not promoted to professional certifications.
+The Background navigation opens About & education, Experience, Training and Certifications. `content/credentials.json` retains six experience entries, three training programmes and eight certifications/learning activities. The supplied challenge and job-simulation names are not promoted to professional certifications.
 
 Each major case study includes a self-hosted narrated overview, burned-in English captions, an optional WebVTT caption track and an expandable text transcript. The synthetic narration is a neutral system voice, not a clone of the portfolio owner. Screens from existing project assets and labelled schematic diagrams explain the work; plans and limitations remain explicit. Videos do not autoplay and use `preload="none"`.
 
