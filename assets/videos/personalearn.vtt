@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:14.814
+Persona Learn combines learner analytics, non-pass prediction and activity profiles. It is a reconstruction of a team learning-path project. The goal is to explore support signals, without treating a learner's activity cluster as a measure of ability.
+
+2
+00:00:14.814 --> 00:00:33.614
+The current models use historical Open University learning analytics data. Features use course days zero to twenty-seven. X G Boost predicts non-pass risk, while K Means gives a separate activity profile. Later presentations form the test set, with overlapping student identities removed from training.
+
+3
+00:00:33.614 --> 00:00:51.168
+The published model artifact records nine thousand two hundred and fourteen held-out records. Test accuracy is sixty-eight point zero nine percent, compared with fifty-nine point two one percent for the majority baseline. These are historical prediction results, not measured improvements in learning.
+
+4
+00:00:51.168 --> 00:01:08.035
+The original project is credited to a four-person team, including Chaitra. Study suggestions are explicit rules, not learned course-content recommendations. The reconstruction has not been validated on current students, and changing a slider is not evidence of a causal intervention.

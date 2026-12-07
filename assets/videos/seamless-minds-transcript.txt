@@ -1,0 +1,15 @@
+Seamless Minds — project overview
+Implemented on-device speech workspace
+English narration: installed synthetic Samantha voice.
+
+Turn recordings into reviewable text.
+Seamless Minds uses a pretrained, quantised Whisper Tiny model to transcribe uploaded audio on the device. It also supports English speech translation, timestamps and subtitle export. It does not claim a newly trained speech model.
+
+Choose a practical browser runtime.
+The browser implementation uses Transformers dot J S, a Web Assembly runtime and a worker for processing. A small quantised model makes local inference practical, but quality still varies with language, noise and the recording.
+
+Compare wording against a reference.
+Reference-based evaluation includes word error rate, word-edit similarity and sentence BLEU. Word error rate counts substitutions, deletions and insertions. These metrics compare wording against the supplied reference; they are not an independent measure of semantic accuracy.
+
+Show only the working capabilities.
+The repository credits Chaitra's original interface and documents the functionality restoration. Video-link downloads, arbitrary-language translation, generated M P three audio and visual explanations require a separate missing service. They are not working features of static hosting alone.

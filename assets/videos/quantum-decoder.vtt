@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:13.943
+This project explores quantum error correction through a simplified repetition code. Adjacent parity checks reveal disagreements after bit flips. They do not directly reveal which bits flipped, so a decoder must choose a correction.
+
+2
+00:00:13.943 --> 00:00:26.543
+The published implementation trains a bidirectional L S T M for distances three, five and seven. It predicts the first error bit from the syndrome. The remaining error pattern follows through the parity constraints.
+
+3
+00:00:26.543 --> 00:00:43.080
+The exported decisions match minimum-weight decoding across all eighty-four possible syndromes at these distances. Under independent bit-flip noise, the baseline is already optimal below a fifty percent physical error rate. Matching it is a consistency result, not an advantage.
+
+4
+00:00:43.080 --> 00:00:58.080
+The project combines training code, exported predictions and browser exploration. It is a reconstruction with newly trained models. It does not implement phase errors, noisy measurements or surface codes, and does not establish quantum advantage.

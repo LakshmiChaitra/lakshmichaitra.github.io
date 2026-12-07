@@ -1,0 +1,15 @@
+HUPP-LID — project overview
+Research exploration
+English narration: installed synthetic Samantha voice.
+
+A sentence can contain several languages.
+H U P P language identification explores a simple question: which language does each word belong to when a sentence mixes Hindi, Urdu, Punjabi and Pashto? A sentence-level label can hide these switches.
+
+Spelling alone is not enough.
+The project explores dictionary and character n-gram baselines, sequence models and multilingual representations. Character features capture spelling patterns; context can help resolve ambiguity. The methods are comparisons to investigate, rather than a proven ranking.
+
+Evaluate the difficult cases.
+A useful evaluation would report macro F one, per-language errors and separate results for original-script and transliterated text. Repeated or near-duplicate sentences should not leak between training and evaluation.
+
+Ambiguity is part of the question.
+Hindi and Urdu can share vocabulary, so a confident label is not always justified. This is a research exploration. No benchmark score, winning model or measured annotation ceiling is claimed without a reproducible experimental record.

@@ -14,7 +14,7 @@ class Page(HTMLParser):
         if 'id' in a:self.ids.append(a['id'])
         if tag=='html':self.lang=a.get('lang')
         if tag=='meta':self.meta[a.get('name',a.get('property'))]=a.get('content')
-        for key in ['href','src']:
+        for key in ['href','src','poster']:
             if a.get(key):self.refs.append(a[key])
 
 class SiteChecks(unittest.TestCase):

@@ -1,0 +1,15 @@
+DocChat & RAG API — project overview
+Implemented retrieval workspace
+English narration: installed synthetic Samantha voice.
+
+Make the source easy to inspect.
+Doc Chat is a document workspace built around inspectable sources. The live browser app reads text-based P D Fs, text and Markdown, retrieves relevant passages, and lets the user inspect the page and surrounding context.
+
+The live path is lexical retrieval.
+The live implementation uses sentence-aware overlapping passages and B M twenty-five ranking. Documents and conversations remain in local browser storage. A high lexical score indicates a term match, not the probability that a passage answers the question.
+
+Keep the RAG prototype separate.
+A separate Python retrieval-augmented generation prototype uses Open A I embeddings, FAISS and a chat model. That is not the same execution path as the live browser workspace. The browser version retrieves excerpts; it does not generate answers or neural embeddings.
+
+A useful tool has visible boundaries.
+Chaitra's workspace connects document ingestion, retrieval and source inspection. Scanned documents need O C R, which is unsupported. Lexical search can miss paraphrases, and local browser storage is not a cloud backup. No general answer-quality benchmark is claimed.

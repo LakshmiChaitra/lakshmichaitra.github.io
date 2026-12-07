@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.533
+The U P I scam and mule-network intelligence engine is a proposed internship direction. The question is whether relationships between accounts can reveal suspicious patterns that a single transaction classifier might miss.
+
+2
+00:00:12.533 --> 00:00:27.962
+A proposed design represents accounts as nodes and transactions as directed edges. It combines time-window features with graph-derived signals. Features must use only information available at prediction time, otherwise later activity can leak into the answer.
+
+3
+00:00:27.962 --> 00:00:41.829
+The evaluation plan should use chronological splits and precision-recall metrics because fraud labels are imbalanced. Comparing a tabular baseline with added graph features would test whether the network information contributes useful evidence.
+
+4
+00:00:41.829 --> 00:00:56.829
+An unusual pattern is not proof of fraud. This overview describes the public problem framing and proposed evaluation only. No completed deployment, personal implementation responsibility, accuracy figure or fraud-prevention benefit is claimed.

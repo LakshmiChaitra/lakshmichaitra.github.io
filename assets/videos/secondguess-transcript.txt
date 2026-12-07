@@ -1,0 +1,15 @@
+SecondGuess — project overview
+Ongoing research · planning stage
+English narration: installed synthetic Samantha voice.
+
+Confidence can be misleading.
+Second Guess asks whether a model can recognise the limits of its own predictions. Neural networks can remain confident when the input distribution changes. Accuracy alone does not reveal whether those confidence estimates deserve trust.
+
+Compare different uncertainty tools.
+The planned investigation compares temperature scaling, Monte Carlo dropout, deep ensembles and conformal prediction. These tools answer different questions: calibrating probabilities, exploring predictive variation, measuring disagreement or producing prediction sets.
+
+Separate calibration from evaluation.
+The dataset, backbone and shift protocol remain to be selected. The plan is to freeze a reproducible baseline, keep calibration and test data separate, and compare reliability, coverage and computational cost under controlled shifts.
+
+This is a research plan.
+Second Guess is ongoing research at the planning stage. No results or publication are claimed. Conformal coverage assumptions can fail under arbitrary shift, and neither dropout variation nor ensemble disagreement is ground-truth uncertainty.

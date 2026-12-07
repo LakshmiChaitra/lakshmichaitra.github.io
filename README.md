@@ -57,3 +57,13 @@ Development is on `portfolio-redesign`. Local build and preview commands never p
 5. Verify the root, a directly opened project URL, `/playground/` and the resume download on the published domain.
 
 Do not switch Pages to the preview branch as a substitute for review. No DNS, Pages, production-branch or deployment settings have been changed.
+
+## Professional background and project videos
+
+The Background navigation opens About & education, Experience, Training and Certifications. `content/credentials.json` retains three experience entries, three training programmes and eight certifications/learning activities. The supplied challenge and job-simulation names are not promoted to professional certifications.
+
+Each major case study includes a self-hosted narrated overview, burned-in English captions, an optional WebVTT caption track and an expandable text transcript. The synthetic narration is a neutral system voice, not a clone of the portfolio owner. Screens from existing project assets and labelled schematic diagrams explain the work; plans and limitations remain explicit. Videos do not autoplay and use `preload="none"`.
+
+Review narration in `scripts/video/storyboards.json`. To rebuild locally on macOS, install Pillow, ffmpeg/ffprobe and the system Samantha voice, then run `python3 scripts/video/render.py`. The website itself needs none of these authoring tools. Run `python3 scripts/video/check.py` to verify all eight media packages. Generated MP4s, posters, captions and transcripts live under `assets/videos/`.
+
+Fun-mode project ordering keeps StackSpace last. Client Websites includes Fashion Queen Collections and Anusha Art Academy; the academy currently links its confirmed GitHub source because no production URL was supplied.
