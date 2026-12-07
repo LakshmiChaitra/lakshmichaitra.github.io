@@ -19,7 +19,7 @@ class Page(HTMLParser):
 
 class SiteChecks(unittest.TestCase):
     def test_all_case_routes_present(self):
-        self.assertEqual(len(PAGES),8)
+        self.assertEqual(len(PAGES),9)
         self.assertTrue((ROOT/'.nojekyll').exists())
         self.assertTrue((ROOT/'playground/index.html').exists())
     def test_local_files_and_fragments_resolve(self):

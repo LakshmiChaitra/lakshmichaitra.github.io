@@ -9,3 +9,7 @@
 @media(max-width:760px){.site-header{gap:0 13px}.site-header .identity{margin-right:auto}.site-header .menu-toggle{order:2;padding-left:0;gap:8px}.site-header #navigation{order:3}.mode-switcher{order:1;font-size:10px}.mode-current{display:none}.mode-switcher a{padding:5px 7px}.mode-switcher a span{font-size:12px;margin-left:1px}.hero-plain{padding-top:54px;padding-bottom:48px}.hero-plain h1{font-size:clamp(3.3rem,11.2vw,5.3rem);line-height:1.04;max-width:650px;margin:25px 0}.hero-plain .hero-thesis{font-size:23px;max-width:500px}.desktop-break{display:none}.hero-plain .hero-bio{font-size:13px;line-height:1.85}.case-copy .experiment{padding:20px}.case-copy .experiment h2{font-size:27px}}
 @media(max-width:370px){.site-header{gap:0 10px}.identity{font-size:10px}.identity small{font-size:7px}.monogram{font-size:30px;width:35px}.mode-switcher{font-size:9px}.site-header .menu-toggle{font-size:10px;gap:5px}}
 @media(max-width:370px){.site-header .identity{gap:7px}.site-header .identity small{display:none}.site-header .monogram{width:30px}.site-header .menu-toggle{font-size:9px;gap:4px}.mode-switcher a{padding:5px 6px}}
+
+/* A wider applied-ML entry keeps the existing research pair in focus. */
+.project-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px}.project-wide .project-body{padding-block:15px}
+@media(max-width:760px){.project-wide{display:block}.project-wide .project-body{padding-top:20px}}

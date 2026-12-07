@@ -14,7 +14,7 @@ Open [the homepage](http://127.0.0.1:8770/). The research portfolio is the defau
 
 ## Edit and validate
 
-Project content and page templates live in `scripts/build.py`. It generates the homepage and seven independent case-study pages. Edit that source, then regenerate:
+Project content and page templates live in `scripts/build.py`. It generates the homepage and eight independent case-study pages. Edit that source, then regenerate:
 
 ```sh
 python3 scripts/build.py
@@ -33,7 +33,7 @@ The output is checked in: hosting needs no Python or Node. The site checker vali
 | `content/skills.json` | Eight groups of skills, with basics/exposure labelled |
 | `research.css` | Original responsive design and print/reduced-motion rules |
 | `research.js` | Accessible menu and real XOR parity-check experiment |
-| `projects/*/index.html` | Seven static case studies; generated |
+| `projects/*/index.html` | Eight static case studies; generated |
 | `assets/research/favicon.svg` | New letter mark |
 | `assets/research/social.png` | Original 1200 × 630 social card |
 | `playground/index.html` | Original Fun presentation, with a Professional switch and shared legacy assets |
