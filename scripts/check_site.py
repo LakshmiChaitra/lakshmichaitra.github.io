@@ -45,7 +45,7 @@ class SiteChecks(unittest.TestCase):
     def test_resume_is_latest_supplied_pdf(self):
         dest=ROOT/'Lakshmi_Chaitra_Resume.pdf'
         self.assertTrue(dest.read_bytes().startswith(b'%PDF-'))
-        self.assertEqual(hashlib.sha256(dest.read_bytes()).hexdigest(),'87bb7fe23a4f6e072f9e80da2e56b611a65a68a127bcbd563ca1c2d730699e67')
+        self.assertEqual(hashlib.sha256(dest.read_bytes()).hexdigest(),'02979c6cc6f663c94f3d364236b3960aba674f1e82bd8068549a9953e5b5ca59')
         for path in PAGES:self.assertTrue(any('Lakshmi_Chaitra_Resume.pdf' in x for x in Page(path).refs))
     def test_no_remote_runtime_dependencies(self):
         for path in PAGES:
