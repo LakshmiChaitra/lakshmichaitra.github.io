@@ -15,8 +15,6 @@ const EXPERIENCE=[
 {"role": "Artificial Intelligence Intern", "org": "WebRocket.biz", "when": "Dec 2026 – Present", "text": "On-site · Hyderabad, Telangana, India"},
 {"role": "Artificial Intelligence Intern · Virtual", "org": "Infosys Springboard Internship 7.0 · Batch 5", "when": "Oct – Dec 2026", "text": "Remote · Hyderabad, Telangana, India · Contributed the RetainCart merchant workspace, including risk and margin displays, cart comparison and activity interfaces. Managed deployment and project documentation as part of the team."},
 {"role": "Application Developer Intern", "org": "Seaweedz Energy", "when": "Jul – Oct 2026", "text": "Hybrid · Hyderabad, Telangana, India"},
-{"role": "AI Strategy & Business Intelligence Internship", "org": "IBM SkillsBuild · CSRBOX · AICTE", "when": "Mar – Apr 2026", "text": "Completed a six-week internship programme in AI strategy and business intelligence."},
-{"role": "AI & Prompt Engineering Internship", "org": "VaultofCodes", "when": "Nov 2025", "text": "Completed a one-month internship in AI and prompt engineering."},
 {"role": "Web Development Intern · Freelance", "org": "Freelance", "when": "Freelance", "text": "Designed and built responsive websites for academies and boutiques."}
 ];
 const SKILLS=[
