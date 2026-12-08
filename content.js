@@ -18,11 +18,11 @@ const EXPERIENCE=[
 {"role": "Web Development Intern · Freelance", "org": "Freelance", "when": "Freelance", "text": "Designed and built responsive websites for academies and boutiques."}
 ];
 const SKILLS=[
-{group:"Languages",items:["Python","TypeScript","Java","Dart","R","C"]},
-{group:"AI & machine learning",items:["NLP","LLMs","Generative AI","Deep Learning","Prompt Engineering","Transformers","RAG","BiLSTM / Seq Models"]},
-{group:"Frameworks & tools",items:["JavaScript","SQL","HTML/CSS","Ruby","Flask","Streamlit","Scikit-learn","XGBoost","Pandas","NumPy","Matplotlib","OpenAI GPT","IBM Watson","AWS","Azure ML","PyTorch","FAISS","SQLite","Stim","Claude API","Three.js","PDF.js","Transformers.js"]},
+{group:"Languages",items:["Python","JavaScript","SQL","Java","R","C"]},
+{group:"AI & machine learning",items:["NLP","LLMs","Generative AI","Deep Learning","Prompt Engineering","Transformers","RAG","BiLSTM"]},
+{group:"Frameworks & tools",items:["PyTorch","Scikit-learn","XGBoost","Pandas","NumPy","FAISS","Flask","Streamlit","SQLite","Three.js","AWS (exposure)","Azure ML (exposure)"]},
 {group:"Data science",items:["K-Means","TF-IDF","Predictive Modeling","Statistical Analysis","Recommendation Systems","Information Retrieval (BM25)","Document Chunking"]},
-{group:"Web & app development",items:["Responsive Design","React.js","Node.js","Browser ML Inference","Next.js","REST APIs","FastAPI","Flutter","GitHub Pages","Vercel","Render","Web Workers","Web Audio API","WebAssembly"]},
+{group:"Web & app development",items:["HTML/CSS","Responsive Design","React.js","Node.js","Browser ML Inference","Next.js","REST APIs","FastAPI","Flutter","GitHub Pages","Vercel","Render","Web Workers","Web Audio API","WebAssembly"]},
 {group:"Core CS & tools",items:["Data Structures and Algorithms","DBMS","Operating Systems","Git","GitHub","Docker (basics)"]},
 {group:"Creative & content",wide:true,items:["UI design","Figma","Canva","Google Flow","Veo","AI video generation"]}
 ];
