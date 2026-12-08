@@ -1,6 +1,6 @@
 HUPP-LID — project overview
 Research exploration
-English narration: installed synthetic Samantha voice.
+English narration: synthetic Indian-English Neerja Expressive voice.
 
 A sentence can contain several languages.
 H U P P language identification explores a simple question: which language does each word belong to when a sentence mixes Hindi, Urdu, Punjabi and Pashto? A sentence-level label can hide these switches.

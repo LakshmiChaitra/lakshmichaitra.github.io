@@ -86,3 +86,12 @@ Validation: all eight videos decode in ffmpeg and have audio/video streams, capt
 ## Experience correction — 8 December 2026
 
 Added the owner-supplied WebRocket.biz AI internship (December 2026–present, on-site), Seaweedz Energy application developer internship (July–October 2026, hybrid), and freelance web development internship. No missing freelance dates or unspecified duties were invented. Retained IBM SkillsBuild/CSRBOX/AICTE AI Strategy & Business Intelligence and VaultofCodes. Clarified that the AI internship at Infosys is the Infosys Springboard virtual internship, October–December 2026, remote. The same six entries are represented in Professional and Fun.
+
+
+## Approved narration and section order — 8 December 2026
+
+Replaced all project narration with the owner-approved synthetic Indian-English Neerja Expressive voice at -4% rate. All twelve projects now have MP4s, posters, captions and transcripts, including StackSpace, Midnight Castle, Fashion Queen and Anusha Art Academy. A Videos library and individual overview pages make them accessible from Professional and Fun. Client work remains accurately scoped and no unverified academy hosting URL is introduced.
+
+Professional now presents all work first, followed by Experience, Training, Skills, Certifications, Education/About and Contact. Experience has a direct navigation link; Professional stays default and Fun remains available.
+
+Validation: six static-site checks passed across fourteen routes, JavaScript syntax and diff whitespace checks passed, and ffmpeg decoded all twelve complete video packages. Manifest hashes match all twelve approved-voice MP4 files. Browser preview was attempted but could not start because automatic browser approval timed out; no visual browser check is claimed for this release.

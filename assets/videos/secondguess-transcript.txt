@@ -1,6 +1,6 @@
 SecondGuess — project overview
 Ongoing research · planning stage
-English narration: installed synthetic Samantha voice.
+English narration: synthetic Indian-English Neerja Expressive voice.
 
 Confidence can be misleading.
 Second Guess asks whether a model can recognise the limits of its own predictions. Neural networks can remain confident when the input distribution changes. Accuracy alone does not reveal whether those confidence estimates deserve trust.

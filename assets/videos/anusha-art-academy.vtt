@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:16.400
+The Anusha Art Academy project is a static website demo for the academy in Kondapur. It brings courses, a class timetable, the academy album and tutor information into an interface that visitors can explore.
+
+2
+00:00:16.400 --> 00:00:38.000
+The implementation uses H T M L, C S S and JavaScript. It includes interactive course details, an album experience and an upcoming-events interface. Content configuration is kept separate from the interaction code so academy information can be updated more easily.
+
+3
+00:00:38.000 --> 00:00:57.333
+Registration remains a local preview until its backend endpoint is connected. Upcoming events require configured content or a service, and video sources are pending. These boundaries distinguish the working frontend from services that have not been connected.
+
+4
+00:00:57.333 --> 00:01:19.163
+This portfolio entry highlights the academy website work and links the confirmed public source repository. No production address has been supplied, so a live deployment is not invented. This explainer uses original diagrams rather than republishing the academy's photographs or artwork.

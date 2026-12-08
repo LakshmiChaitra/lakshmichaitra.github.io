@@ -1,0 +1,15 @@
+StackSpace — project overview
+Implemented local Flutter workspace
+English narration: synthetic Indian-English Neerja Expressive voice.
+
+Keep projects and tasks in one workspace.
+StackSpace is a responsive Flutter web workspace for student developers. It brings projects, task priorities, deadlines and a local team directory into one interface, with a Kanban board and calendar planner for organising the work.
+
+Share state across the interface.
+A shared Change Notifier store coordinates project and task changes across the application. Validated forms control the inputs, and progress is computed from the actual tasks. Changing a task can update the board, project view and planner consistently.
+
+Make local data recoverable.
+Workspace data persists in the current browser. A recoverable bin supports restoration after deletion, and portable JSON backups help move or recover the workspace. Public GitHub repository lookups include loading, timeout, not-found and rate-limit states.
+
+A local team directory is not live collaboration.
+The project demonstrates state management, responsive screens, persistence and external A P I integration. It is a local single-user workspace: the team directory does not provide authenticated collaboration or cloud synchronisation. Clearing browser data can remove the workspace without a backup.

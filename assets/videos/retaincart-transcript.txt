@@ -1,6 +1,6 @@
 RetainCart — project overview
 Infosys Springboard · team project
-English narration: installed synthetic Samantha voice.
+English narration: synthetic Indian-English Neerja Expressive voice.
 
 Two sizes can mean uncertainty.
 Retain Cart explores apparel size bracketing: adding different sizes of one garment because the shopper is unsure which will fit. The aim is to offer useful guidance at checkout while keeping the final choice with the customer.

@@ -1,0 +1,15 @@
+Anusha Art Academy — project overview
+Client website · static demo
+English narration: synthetic Indian-English Neerja Expressive voice.
+
+Make academy information easy to explore.
+The Anusha Art Academy project is a static website demo for the academy in Kondapur. It brings courses, a class timetable, the academy album and tutor information into an interface that visitors can explore.
+
+Use small interactions where they help.
+The implementation uses H T M L, C S S and JavaScript. It includes interactive course details, an album experience and an upcoming-events interface. Content configuration is kept separate from the interaction code so academy information can be updated more easily.
+
+Distinguish the interface from connected services.
+Registration remains a local preview until its backend endpoint is connected. Upcoming events require configured content or a service, and video sources are pending. These boundaries distinguish the working frontend from services that have not been connected.
+
+Show the work without inventing a deployment.
+This portfolio entry highlights the academy website work and links the confirmed public source repository. No production address has been supplied, so a live deployment is not invented. This explainer uses original diagrams rather than republishing the academy's photographs or artwork.

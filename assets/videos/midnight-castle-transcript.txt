@@ -1,0 +1,15 @@
+Midnight Castle — project overview
+Implemented Three.js browser exploration
+English narration: synthetic Indian-English Neerja Expressive voice.
+
+Explore four connected realms.
+Midnight Castle is a Three dot J S browser exploration project. Four connected realms share one continuous scene: a cathedral, library, observatory and conservatory. The player can move through the world with keyboard or on-screen controls.
+
+Connect movement to interaction.
+The interface connects a movable traveller, camera controls and nearby world interactions. Players can use stairs, open drawers, read and write letters, and interact with the observatory. Character and graphics fallbacks help the application handle loading failures or weaker devices.
+
+Teach the controls inside the world.
+An in-engine Watch and Learn tutorial demonstrates movement and interactions through selectable chapters. It supports pausing and taking control. Example letters and rewards are kept separate from the player's saved progress, rather than being presented as real activity.
+
+Keep the scope honest.
+The project explores browser graphics, interaction design and local persistence. Letters and progress remain on the current device. It is not a multiplayer game or a public messaging service, and it does not claim photorealistic or commercial game production quality.

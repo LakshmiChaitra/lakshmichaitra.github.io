@@ -1,17 +1,17 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:13.001
+00:00:00.000 --> 00:00:16.358
 H U P P language identification explores a simple question: which language does each word belong to when a sentence mixes Hindi, Urdu, Punjabi and Pashto? A sentence-level label can hide these switches.
 
 2
-00:00:13.001 --> 00:00:30.012
+00:00:16.358 --> 00:00:37.036
 The project explores dictionary and character n-gram baselines, sequence models and multilingual representations. Character features capture spelling patterns; context can help resolve ambiguity. The methods are comparisons to investigate, rather than a proven ranking.
 
 3
-00:00:30.012 --> 00:00:43.106
+00:00:37.036 --> 00:00:53.236
 A useful evaluation would report macro F one, per-language errors and separate results for original-script and transliterated text. Repeated or near-duplicate sentences should not leak between training and evaluation.
 
 4
-00:00:43.106 --> 00:00:57.839
+00:00:53.236 --> 00:01:12.330
 Hindi and Urdu can share vocabulary, so a confident label is not always justified. This is a research exploration. No benchmark score, winning model or measured annotation ceiling is claimed without a reproducible experimental record.

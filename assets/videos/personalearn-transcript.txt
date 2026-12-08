@@ -1,6 +1,6 @@
 PersonaLearn — project overview
 Team project · historical evaluation
-English narration: installed synthetic Samantha voice.
+English narration: synthetic Indian-English Neerja Expressive voice.
 
 Explore learning activity, not ability.
 Persona Learn combines learner analytics, non-pass prediction and activity profiles. It is a reconstruction of a team learning-path project. The goal is to explore support signals, without treating a learner's activity cluster as a measure of ability.

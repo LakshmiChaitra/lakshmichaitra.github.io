@@ -1,14 +1,16 @@
 """Create project overview MP4s, captions, posters and transcripts with local tools.
-Requires Pillow, installed macOS Samantha voice, ffmpeg and ffprobe.
+Requires Pillow, edge-tts in a Python environment, ffmpeg and ffprobe.
 The scenes are explanations; diagrams are labelled as schematic, not recordings.
 """
 from pathlib import Path
-import json,subprocess,concurrent.futures,math,hashlib
+import json,subprocess,concurrent.futures,math,hashlib,os
 from PIL import Image,ImageDraw,ImageFont
 ROOT=Path(__file__).resolve().parents[2]
-WORK=Path('/private/tmp/portfolio-video-build');WORK.mkdir(exist_ok=True)
+WORK=Path('/private/tmp/portfolio-video-build-neerja');WORK.mkdir(exist_ok=True)
 OUT=ROOT/'assets/videos';OUT.mkdir(exist_ok=True)
 DATA=json.loads((Path(__file__).parent/'storyboards.json').read_text())
+VOICE='en-IN-NeerjaExpressiveNeural'
+NEURAL_PYTHON=os.environ.get('PORTFOLIO_NEURAL_PYTHON','/private/tmp/portfolio-neural-voices/bin/python')
 INK='#142d3c'; PAPER='#f5f3ec'; MUTED='#b8cbd0'; ACCENT='#c5d8c3'
 FONT='/System/Library/Fonts/Supplemental/Arial.ttf'
 BOLD='/System/Library/Fonts/Supplemental/Arial Bold.ttf'
@@ -47,6 +49,11 @@ def schematic(p,scene):
   pts=[(70,95),(65,222),(260,157),(455,80),(490,190),(405,255)]
   for a,b in [(0,2),(1,2),(2,3),(2,4),(2,5)]:line(pts[a],pts[b])
   for i,(x,y) in enumerate(pts):d.ellipse((x-23,y-23,x+23,y+23),fill='#f5f3ec',outline=color,width=2);txt(x-7,y-11,chr(65+i),19)
+ elif k=='castle':
+  names=['Drowned Cathedral','Ashen Library','Winter Observatory','Moonlit Conservatory']
+  for i,t in enumerate(names):
+   x=24+(i%2)*278;y=65+(i//2)*104;box(x,y,240,73,t,20)
+  line((264,101),(302,101));line((264,205),(302,205));line((143,138),(143,169));line((422,138),(422,169))
  elif k=='learner':
   if scene==2:
    txt(24,55,'HELD-OUT ACCURACY / 2014J',14,True)
@@ -55,11 +62,11 @@ def schematic(p,scene):
   else:
    box(28,80,235,110,'16,974 training records',24);box(302,80,235,110,'9,214 held-out records',24);txt(30,235,'Days 0–27 features · student overlap excluded',16)
  else:
-  labels={'commerce':['Cart: sizes M + L','Fit + return-risk','Optional choice'],'uncertainty':['Predict baseline','Calibrate separately','Stress-test shifts'],'retrieval':['Read documents','Rank passages','Inspect sources'],'speech':['Audio upload','Whisper Tiny q8','Text + timed SRT']}[k]
+  labels={'workspace':['Projects + tasks','Shared state','Local storage'],'boutique':['Collections','Responsive browsing','Enquiry links'],'academy':['Course details','Timetable + album','Registration preview'],'commerce':['Cart: sizes M + L','Fit + return-risk','Optional choice'],'uncertainty':['Predict baseline','Calibrate separately','Stress-test shifts'],'retrieval':['Read documents','Rank passages','Inspect sources'],'speech':['Audio upload','Whisper Tiny q8','Text + timed SRT']}[k]
   for i,t in enumerate(labels):
    x=19+i*183;box(x,95,164,90,t,20)
    if i<2:line((x+164,140),(x+183,140))
-  note={'commerce':'Customer choice + merchant visibility','uncertainty':'Research plan · no experimental results','retrieval':'Live browser: BM25, not generated answers','speech':'Pretrained model · on-device upload processing'}[k]
+  note={'workspace':'Local workspace · no real-time collaboration','boutique':'Client frontend · no payment backend claimed','academy':'Static demo · service connections pending','commerce':'Customer choice + merchant visibility','uncertainty':'Research plan · no experimental results','retrieval':'Live browser: BM25, not generated answers','speech':'Pretrained model · on-device upload processing'}[k]
   txt(22,235,note,16)
  return im
 
@@ -99,8 +106,8 @@ def build(p):
  work=WORK/p['slug'];work.mkdir(exist_ok=True)
  mp4=OUT/(p['slug']+'.mp4');vtt=['WEBVTT',''];offset=0;parts=[]
  for n,scene in enumerate(p['scenes']):
-  wav=work/f'{n}.aiff';png=work/f'{n}.png';part=work/f'{n}.mp4';txt=work/f'{n}.txt';txt.write_text(scene['speech'])
-  run(['/usr/bin/say','-v','Samantha','-r','155','-f',str(txt),'-o',str(wav)])
+  wav=work/f'{n}.mp3';png=work/f'{n}.png';part=work/f'{n}.mp4';txt=work/f'{n}.txt';txt.write_text(scene['speech'])
+  run([NEURAL_PYTHON,str(Path(__file__).parent/'neural_narration.py'),str(txt),str(wav),VOICE])
   dur=duration(wav)+.35;render_frame(p,n,png)
   run(['ffmpeg','-hide_banner','-loglevel','error','-y','-loop','1','-framerate','15','-i',str(png),'-i',str(wav),'-t',str(dur),'-vf',f'fade=t=in:st=0:d=0.22,fade=t=out:st={dur-.18:.3f}:d=0.18,format=yuv420p','-af','apad','-c:v','libx264','-preset','veryfast','-crf','24','-threads','2','-c:a','aac','-b:a','64k','-ar','44100','-ac','1','-movflags','+faststart',str(part)])
   actual=duration(part);vtt.extend([str(n+1),f'{stamp(offset)} --> {stamp(offset+actual)}',scene['speech'],'']);offset+=actual;parts.append(part)
@@ -110,8 +117,8 @@ def build(p):
  run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(concat),'-c','copy','-movflags','+faststart',str(mp4)])
  (OUT/(p['slug']+'.vtt')).write_text('\n'.join(vtt))
  transcript='\n\n'.join(scene['title']+'\n'+scene['speech'] for scene in p['scenes'])
- (OUT/(p['slug']+'-transcript.txt')).write_text(p['name']+' — project overview\n'+p['status']+'\nEnglish narration: installed synthetic Samantha voice.\n\n'+transcript+'\n')
- result={'slug':p['slug'],'duration_seconds':round(duration(mp4),2),'bytes':mp4.stat().st_size,'sha256':hashlib.sha256(mp4.read_bytes()).hexdigest(),'narration':'Synthetic English narration','caption_language':'en','type':'project overview'}
+ (OUT/(p['slug']+'-transcript.txt')).write_text(p['name']+' — project overview\n'+p['status']+'\nEnglish narration: synthetic Indian-English Neerja Expressive voice.\n\n'+transcript+'\n')
+ result={'slug':p['slug'],'duration_seconds':round(duration(mp4),2),'bytes':mp4.stat().st_size,'sha256':hashlib.sha256(mp4.read_bytes()).hexdigest(),'narration':'Synthetic Indian-English narration','voice':VOICE,'voice_locale':'en-IN','caption_language':'en','type':'project overview'}
  print('COMPLETE',p['slug'],result['duration_seconds'],result['bytes'],flush=True);return result
 
 if __name__=='__main__':

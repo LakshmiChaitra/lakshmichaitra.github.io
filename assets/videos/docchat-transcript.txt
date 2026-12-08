@@ -1,6 +1,6 @@
 DocChat & RAG API — project overview
 Implemented retrieval workspace
-English narration: installed synthetic Samantha voice.
+English narration: synthetic Indian-English Neerja Expressive voice.
 
 Make the source easy to inspect.
 Doc Chat is a document workspace built around inspectable sources. The live browser app reads text-based P D Fs, text and Markdown, retrieves relevant passages, and lets the user inspect the page and surrounding context.

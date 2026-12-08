@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:17.414
+StackSpace is a responsive Flutter web workspace for student developers. It brings projects, task priorities, deadlines and a local team directory into one interface, with a Kanban board and calendar planner for organising the work.
+
+2
+00:00:17.414 --> 00:00:37.372
+A shared Change Notifier store coordinates project and task changes across the application. Validated forms control the inputs, and progress is computed from the actual tasks. Changing a task can update the board, project view and planner consistently.
+
+3
+00:00:37.372 --> 00:00:57.905
+Workspace data persists in the current browser. A recoverable bin supports restoration after deletion, and portable JSON backups help move or recover the workspace. Public GitHub repository lookups include loading, timeout, not-found and rate-limit states.
+
+4
+00:00:57.905 --> 00:01:21.039
+The project demonstrates state management, responsive screens, persistence and external A P I integration. It is a local single-user workspace: the team directory does not provide authenticated collaboration or cloud synchronisation. Clearing browser data can remove the workspace without a backup.

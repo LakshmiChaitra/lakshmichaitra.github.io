@@ -1,6 +1,6 @@
 Quantum Error Correction — project overview
 Implemented repetition-code lab
-English narration: installed synthetic Samantha voice.
+English narration: synthetic Indian-English Neerja Expressive voice.
 
 An error leaves a parity footprint.
 This project explores quantum error correction through a simplified repetition code. Adjacent parity checks reveal disagreements after bit flips. They do not directly reveal which bits flipped, so a decoder must choose a correction.

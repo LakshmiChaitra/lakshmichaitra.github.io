@@ -1,17 +1,17 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:14.621
+00:00:00.000 --> 00:00:18.933
 Seamless Minds uses a pretrained, quantised Whisper Tiny model to transcribe uploaded audio on the device. It also supports English speech translation, timestamps and subtitle export. It does not claim a newly trained speech model.
 
 2
-00:00:14.621 --> 00:00:28.764
+00:00:18.933 --> 00:00:36.683
 The browser implementation uses Transformers dot J S, a Web Assembly runtime and a worker for processing. A small quantised model makes local inference practical, but quality still varies with language, noise and the recording.
 
 3
-00:00:28.764 --> 00:00:45.036
+00:00:36.683 --> 00:00:58.417
 Reference-based evaluation includes word error rate, word-edit similarity and sentence BLEU. Word error rate counts substitutions, deletions and insertions. These metrics compare wording against the supplied reference; they are not an independent measure of semantic accuracy.
 
 4
-00:00:45.036 --> 00:01:02.707
+00:00:58.417 --> 00:01:20.417
 The repository credits Chaitra's original interface and documents the functionality restoration. Video-link downloads, arbitrary-language translation, generated M P three audio and visual explanations require a separate missing service. They are not working features of static hosting alone.

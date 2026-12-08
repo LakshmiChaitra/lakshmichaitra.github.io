@@ -1,17 +1,17 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:14.219
+00:00:00.000 --> 00:00:17.294
 Doc Chat is a document workspace built around inspectable sources. The live browser app reads text-based P D Fs, text and Markdown, retrieves relevant passages, and lets the user inspect the page and surrounding context.
 
 2
-00:00:14.219 --> 00:00:29.578
+00:00:17.294 --> 00:00:36.916
 The live implementation uses sentence-aware overlapping passages and B M twenty-five ranking. Documents and conversations remain in local browser storage. A high lexical score indicates a term match, not the probability that a passage answers the question.
 
 3
-00:00:29.578 --> 00:00:45.610
+00:00:36.916 --> 00:00:57.916
 A separate Python retrieval-augmented generation prototype uses Open A I embeddings, FAISS and a chat model. That is not the same execution path as the live browser workspace. The browser version retrieves excerpts; it does not generate answers or neural embeddings.
 
 4
-00:00:45.610 --> 00:01:02.300
+00:00:57.916 --> 00:01:19.938
 Chaitra's workspace connects document ingestion, retrieval and source inspection. Scanned documents need O C R, which is unsupported. Lexical search can miss paraphrases, and local browser storage is not a cloud backup. No general answer-quality benchmark is claimed.

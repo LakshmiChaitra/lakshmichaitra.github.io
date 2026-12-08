@@ -1,0 +1,15 @@
+Fashion Queen Collections — project overview
+Client website · responsive frontend
+English narration: synthetic Indian-English Neerja Expressive voice.
+
+Help visitors discover a boutique’s collections.
+Fashion Queen Collections is a client website for a boutique. The focus is to present its collections clearly, help visitors browse on different screen sizes, and provide a straightforward path to make an enquiry.
+
+Turn a client’s needs into an interface.
+The frontend work centres on content hierarchy, readable collection presentation and consistent navigation. The aim is to make the boutique's information understandable without forcing a visitor to work through unnecessary interface elements.
+
+Keep the enquiry path simple.
+The intended visitor journey is simple: browse the collections, find the relevant information and follow an enquiry link. That handoff should be described clearly, rather than making the website appear to offer an unverified automated purchase flow.
+
+A client frontend, not a claimed commerce backend.
+Chaitra's portfolio credits her work on responsive websites for boutiques and academies. This entry highlights client-facing design and development. It does not claim a verified payment gateway, inventory synchronisation or an end-to-end commerce backend.

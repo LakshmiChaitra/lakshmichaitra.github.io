@@ -1,6 +1,6 @@
 UPI Fraud Detection — project overview
 Proposed internship direction
-English narration: installed synthetic Samantha voice.
+English narration: synthetic Indian-English Neerja Expressive voice.
 
 A single payment can hide a network.
 The U P I scam and mule-network intelligence engine is a proposed internship direction. The question is whether relationships between accounts can reveal suspicious patterns that a single transaction classifier might miss.

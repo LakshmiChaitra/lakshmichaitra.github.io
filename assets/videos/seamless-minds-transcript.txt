@@ -1,6 +1,6 @@
 Seamless Minds — project overview
 Implemented on-device speech workspace
-English narration: installed synthetic Samantha voice.
+English narration: synthetic Indian-English Neerja Expressive voice.
 
 Turn recordings into reviewable text.
 Seamless Minds uses a pretrained, quantised Whisper Tiny model to transcribe uploaded audio on the device. It also supports English speech translation, timestamps and subtitle export. It does not claim a newly trained speech model.

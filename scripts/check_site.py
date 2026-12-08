@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import unittest, hashlib
 ROOT=Path(__file__).resolve().parent.parent
-PAGES=[ROOT/'index.html',*sorted((ROOT/'projects').glob('*/index.html'))]
+PAGES=[ROOT/'index.html',ROOT/'videos/index.html',*sorted((ROOT/'projects').glob('*/index.html'))]
 class Page(HTMLParser):
     def __init__(self,path):
         super().__init__(convert_charrefs=True);self.path=path;self.ids=[];self.refs=[];self.tags=[];self.meta={};self.lang=None
@@ -19,7 +19,7 @@ class Page(HTMLParser):
 
 class SiteChecks(unittest.TestCase):
     def test_all_case_routes_present(self):
-        self.assertEqual(len(PAGES),9)
+        self.assertEqual(len(PAGES),14)
         self.assertTrue((ROOT/'.nojekyll').exists())
         self.assertTrue((ROOT/'playground/index.html').exists())
     def test_local_files_and_fragments_resolve(self):

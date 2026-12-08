@@ -1,17 +1,17 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:12.606
+00:00:00.000 --> 00:00:16.267
 Retain Cart explores apparel size bracketing: adding different sizes of one garment because the shopper is unsure which will fit. The aim is to offer useful guidance at checkout while keeping the final choice with the customer.
 
 2
-00:00:12.606 --> 00:00:28.806
+00:00:16.267 --> 00:00:37.209
 The React interface connects to a Fast A P I backend for cart evaluation and saved activity. Product-fit signals, cart features and shopper history inform return-risk estimates. Eligible incentives support a single-size choice when the unit-economics assumptions allow it.
 
 3
-00:00:28.806 --> 00:00:42.763
+00:00:37.209 --> 00:00:54.959
 The merchant workspace presents risk and margin telemetry, cart comparisons and customer activity. Expected-margin estimates help inspect a proposed decision, but they are not proof of realised savings or a measured reduction in returns.
 
 4
-00:00:42.763 --> 00:01:02.507
+00:00:54.959 --> 00:01:20.245
 Chaitra contributed the merchant workspace, risk and margin displays, cart comparison and activity interfaces. She also managed deployment and documentation. Data engineering, model development, backend services and customer storefront work were shared with teammates. The full system is not presented as solo work.

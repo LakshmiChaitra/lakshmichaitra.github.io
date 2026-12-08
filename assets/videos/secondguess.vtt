@@ -1,17 +1,17 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:13.733
+00:00:00.000 --> 00:00:18.230
 Second Guess asks whether a model can recognise the limits of its own predictions. Neural networks can remain confident when the input distribution changes. Accuracy alone does not reveal whether those confidence estimates deserve trust.
 
 2
-00:00:13.733 --> 00:00:30.556
+00:00:18.230 --> 00:00:38.830
 The planned investigation compares temperature scaling, Monte Carlo dropout, deep ensembles and conformal prediction. These tools answer different questions: calibrating probabilities, exploring predictive variation, measuring disagreement or producing prediction sets.
 
 3
-00:00:30.556 --> 00:00:45.156
+00:00:38.830 --> 00:00:57.097
 The dataset, backbone and shift protocol remain to be selected. The plan is to freeze a reproducible baseline, keep calibration and test data separate, and compare reliability, coverage and computational cost under controlled shifts.
 
 4
-00:00:45.156 --> 00:00:59.490
+00:00:57.097 --> 00:01:15.563
 Second Guess is ongoing research at the planning stage. No results or publication are claimed. Conformal coverage assumptions can fail under arbitrary shift, and neither dropout variation nor ensemble disagreement is ground-truth uncertainty.
