@@ -12,9 +12,9 @@ const PROJECTS=[
 {"featured": true, "emoji": "🗂️", "label": "FLUTTER WEB APP", "title": "Stack Space — project and task workspace", "kind": "A responsive Flutter workspace for projects, priorities and your team", "points": ["Built a multi-screen Flutter web app with responsive layouts, reusable widgets, validated forms, animated transitions and ChangeNotifier state management.", "Implemented project management, drag-and-drop Kanban tasks, member assignments, priorities, deadlines and public GitHub repository insights.", "Added first-visit name setup, pastel and dark themes, browser-local persistence and JSON backup/restore. Team members are local directory records; online collaboration is future work.", "Deployed on GitHub Pages with automated analysis, 14 tests and release builds through GitHub Actions."], "tags": ["Flutter", "Dart", "REST APIs", "State Management", "GitHub Actions"], "live": "https://lakshmichaitra.github.io/stack-space/", "liveLabel": "Open Stack Space", "code": "https://github.com/LakshmiChaitra/stack-space", "extraLinks": [{"label": "Watch project video", "href": "../projects/stackspace/#video"}]}
 ];
 const EXPERIENCE=[
-{"role": "Artificial Intelligence Intern", "org": "WebRocket.biz", "when": "Dec 2026 – Present", "text": "On-site · Hyderabad, Telangana, India"},
-{"role": "Artificial Intelligence Intern · Virtual", "org": "Infosys Springboard Internship 7.0 · Batch 5", "when": "Oct – Dec 2026", "text": "Remote · Hyderabad, Telangana, India · Contributed the RetainCart merchant workspace, including risk and margin displays, cart comparison and activity interfaces. Managed deployment and project documentation as part of the team."},
-{"role": "Application Developer Intern", "org": "Seaweedz Energy", "when": "Jul – Oct 2026", "text": "Hybrid · Hyderabad, Telangana, India"},
+{"role": "Artificial Intelligence Intern", "org": "WebRocket.biz", "when": "Dec 2026 – Present", "text": ""},
+{"role": "Artificial Intelligence Intern", "org": "Infosys Springboard Internship 7.0 · Batch 5", "when": "Oct – Dec 2026", "text": "Contributed the RetainCart merchant workspace, including risk and margin displays, cart comparison and activity interfaces. Managed deployment and project documentation as part of the team."},
+{"role": "Application Developer Intern", "org": "Seaweedz Energy", "when": "Jul – Oct 2026", "text": ""},
 {"role": "Web Development Intern · Freelance", "org": "Freelance", "when": "Freelance", "text": "Designed and built responsive websites for academies and boutiques."}
 ];
 const SKILLS=[
