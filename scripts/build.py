@@ -1,4 +1,5 @@
 """Build dependency-free, crawlable project pages from reviewed research notes."""
+from hashlib import sha256
 from pathlib import Path
 from html import escape as E
 from string import Template
@@ -349,6 +350,11 @@ def projects_index(items, prefix='../', heading='h1'):
     </section>'''
 
 
+def versioned_asset(filename):
+    digest = sha256((ROOT / filename).read_bytes()).hexdigest()[:12]
+    return f'{filename}?v={digest}'
+
+
 def build():
     from build_profile import profile_content
     engineering = json.loads((ROOT / 'content/engineering-projects.json').read_text())
@@ -365,7 +371,8 @@ def build():
     section_links = '\n'.join(f'<a href="#{name.lower()}">{name}</a>' for name in
                               ('About', 'Education', 'Skills', 'Experience', 'Training', 'Certifications', 'Contact'))
     (ROOT / 'index.html').write_text(homepage.substitute(
-        sections='\n'.join(sections), section_links=section_links), encoding='utf-8')
+        sections='\n'.join(sections), section_links=section_links,
+        lunar_css=versioned_asset('lunar.css'), lunar_js=versioned_asset('lunar.js')), encoding='utf-8')
     write_page('research/', 'Research', 'Language identification, quantum decoding and model reliability.', research_index(items))
     write_page('projects/', 'Projects', 'Applied machine learning, interactive software and client websites.', projects_index(items))
     write_page('about/', 'About', 'Education, research interests, internships, skills and contact details.', profile_content())

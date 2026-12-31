@@ -51,11 +51,11 @@ html { scroll-padding-top: 12px; scroll-behavior: auto; }
 }
 .toolbar a { pointer-events: auto; }
 header.toolbar { top: max(var(--edge), env(safe-area-inset-top)); }
-header.toolbar nav, .section-links {
+header.toolbar nav {
   gap: clamp(16px, 1.6vw, 36px);
   font-size: clamp(.9rem, 1.04vw, 1.25rem);
 }
-.section-links { display: flex; align-items: center; }
+.section-links { display: contents; }
 .section-menu { position: relative; display: none; pointer-events: auto; }
 .section-menu summary {
   display: inline-flex;
