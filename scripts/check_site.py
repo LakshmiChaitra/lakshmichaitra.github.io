@@ -1,62 +1,177 @@
-"""Check static hosting contracts, not presentation implementation details."""
-from pathlib import Path
+"""Check the static portfolio's public routes, assets and generated content."""
+import hashlib
 from html.parser import HTMLParser
-from urllib.parse import urlsplit, unquote
-import unittest, hashlib
-ROOT=Path(__file__).resolve().parent.parent
-PAGES=[ROOT/'index.html',ROOT/'videos/index.html',*sorted((ROOT/'projects').glob('*/index.html'))]
+from pathlib import Path
+import re
+import subprocess
+import sys
+import unittest
+from urllib.parse import unquote, urlsplit
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = "https://lakshmichaitra.github.io/"
+RESUME = ROOT / "Lakshmi_Chaitra_Resume.pdf"
+LEGACY = ROOT / "playground/index.html"
+RESEARCH = ROOT / "research/index.html"
+PROJECTS = ROOT / "projects/index.html"
+VIDEOS = ROOT / "videos/index.html"
+STUDIES = {"hupp-lid", "quantum-decoder", "secondguess"}
+APPLICATIONS = {
+    "docchat", "personalearn", "retaincart", "seamless-minds", "upi-fraud",
+    "midnight-castle", "stackspace", "anusha-art-academy", "fashion-queen",
+}
+CASES = sorted((ROOT / "projects").glob("*/index.html"))
+PAGES = [ROOT / "index.html", ROOT / "about/index.html", RESEARCH, PROJECTS, VIDEOS, *CASES]
+
+
+def canonical(path):
+    return BASE + path.relative_to(ROOT).as_posix().removesuffix("index.html")
+
+
+def local_path(source, ref):
+    url = urlsplit(ref)
+    if url.scheme or url.netloc:
+        return None
+    if not url.path:
+        return source
+    target = (source.parent / unquote(url.path)).resolve()
+    return target / "index.html" if target.is_dir() else target
+
+
 class Page(HTMLParser):
-    def __init__(self,path):
-        super().__init__(convert_charrefs=True);self.path=path;self.ids=[];self.refs=[];self.tags=[];self.meta={};self.lang=None
-        self.feed(path.read_text())
-    def handle_starttag(self,tag,attrs):
-        a=dict(attrs);self.tags.append(tag)
-        if 'id' in a:self.ids.append(a['id'])
-        if tag=='html':self.lang=a.get('lang')
-        if tag=='meta':self.meta[a.get('name',a.get('property'))]=a.get('content')
-        for key in ['href','src','poster']:
-            if a.get(key):self.refs.append(a[key])
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+        self.lang = self.canonical = None
+        self.ids, self.tags, self.refs = [], [], []
+        self.assets, self.links = [], []
+        self.meta = {}
+        self.feed(path.read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        self.tags.append(tag)
+        if "id" in attr:
+            self.ids.append(attr["id"])
+        if tag == "html":
+            self.lang = attr.get("lang")
+        if tag == "meta":
+            self.meta[attr.get("name", attr.get("property"))] = attr.get("content")
+        if tag == "link" and attr.get("rel") == "canonical":
+            self.canonical = attr["href"]
+            return
+        if tag == "a" and attr.get("href"):
+            self.links.append(attr)
+        refs = [attr[key] for key in ("href", "src", "poster") if attr.get(key)]
+        for key in ("srcset", "imagesrcset"):
+            refs.extend(item.split()[0] for item in attr.get(key, "").split(",") if item.strip())
+        self.refs.extend(refs)
+        if tag != "a":
+            self.assets.extend(refs)
+
+    def case_links(self):
+        targets = {local_path(self.path, link["href"]) for link in self.links}
+        return {case.parent.name for case in CASES if case in targets}
+
 
 class SiteChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pages = {path: Page(path) for path in [*PAGES, LEGACY]}
+
     def test_all_case_routes_present(self):
-        self.assertEqual(len(PAGES),14)
-        self.assertTrue((ROOT/'.nojekyll').exists())
-        self.assertTrue((ROOT/'playground/index.html').exists())
+        self.assertEqual(len(PAGES), 17)
+        self.assertTrue((ROOT / ".nojekyll").is_file())
+        self.assertTrue(LEGACY.is_file())
+        self.assertEqual({p.parent.name for p in CASES}, STUDIES | APPLICATIONS)
+        self.assertEqual(self.pages[RESEARCH].case_links(), STUDIES)
+        self.assertEqual(self.pages[PROJECTS].case_links(), APPLICATIONS)
+        self.assertEqual(self.pages[VIDEOS].case_links(), STUDIES | APPLICATIONS)
+        sitemap = ET.parse(ROOT / "sitemap.xml")
+        self.assertCountEqual(
+            [entry.text for entry in sitemap.findall(".//{*}loc")],
+            [canonical(path) for path in PAGES],
+        )
+
+    def test_homepage_reading_order(self):
+        homepage = self.pages[ROOT / "index.html"]
+        anchors = ["home", "research", "projects", "education", "skills", "experience",
+                   "training", "certifications", "contact"]
+        order = [homepage.ids.index(anchor) for anchor in anchors]
+        self.assertEqual(order, sorted(order))
+        self.assertEqual(homepage.case_links(), STUDIES | APPLICATIONS)
+
     def test_local_files_and_fragments_resolve(self):
-        for path in [*PAGES,ROOT/'playground/index.html']:
-            page=Page(path)
+        for path, page in self.pages.items():
             for ref in page.refs:
-                u=urlsplit(ref)
-                if u.scheme or u.netloc:continue
-                dest=(path.parent/unquote(u.path)).resolve() if u.path else path
-                if dest.is_dir():dest/='index.html'
-                self.assertTrue(dest.is_relative_to(ROOT),str(dest))
-                self.assertTrue(dest.is_file(),f'{path.name}: {ref}')
-                if u.fragment and dest.suffix=='.html':self.assertIn(unquote(u.fragment),Page(dest).ids,f'{path}: {ref}')
+                target = local_path(path, ref)
+                if target is None:
+                    continue
+                context = f"{path.relative_to(ROOT)} → {ref}"
+                self.assertTrue(target.is_relative_to(ROOT), context)
+                self.assertTrue(target.is_file(), context)
+                fragment = unquote(urlsplit(ref).fragment)
+                if fragment and target.suffix == ".html":
+                    self.assertIn(fragment, self.pages[target].ids, context)
+
     def test_semantics_and_metadata(self):
         for path in PAGES:
-            page=Page(path)
-            self.assertEqual(page.lang,'en')
-            self.assertEqual(page.tags.count('main'),1)
-            self.assertEqual(page.tags.count('h1'),1)
-            self.assertEqual(len(page.ids),len(set(page.ids)),str(path))
-            for key in ['description','og:title','og:description','og:url','og:image']:self.assertTrue(page.meta.get(key),f'{path}: {key}')
-            self.assertTrue((ROOT/'assets/research/social.png').exists())
-    def test_resume_is_latest_supplied_pdf(self):
-        dest=ROOT/'Lakshmi_Chaitra_Resume.pdf'
-        self.assertTrue(dest.read_bytes().startswith(b'%PDF-'))
-        self.assertEqual(hashlib.sha256(dest.read_bytes()).hexdigest(),'02979c6cc6f663c94f3d364236b3960aba674f1e82bd8068549a9953e5b5ca59')
-        for path in PAGES:self.assertTrue(any('Lakshmi_Chaitra_Resume.pdf' in x for x in Page(path).refs))
-    def test_no_remote_runtime_dependencies(self):
-        for path in PAGES:
-            s=path.read_text()
-            self.assertNotIn('fonts.googleapis',s)
-            self.assertNotIn('cdn.',s)
-            self.assertNotIn('YOUR_',s)
-    def test_no_generated_drift(self):
-        import subprocess,sys
-        before={p:p.read_bytes() for p in PAGES}
-        subprocess.run([sys.executable,str(ROOT/'scripts/build.py')],check=True,capture_output=True)
-        self.assertEqual(before,{p:p.read_bytes() for p in PAGES})
+            with self.subTest(page=path.relative_to(ROOT)):
+                page = self.pages[path]
+                self.assertEqual(page.lang, "en")
+                self.assertEqual(page.tags.count("main"), 1)
+                self.assertEqual(page.tags.count("h1"), 1)
+                self.assertEqual(len(page.ids), len(set(page.ids)))
+                self.assertEqual(page.canonical, canonical(path))
+                self.assertEqual(page.meta.get("og:url"), canonical(path))
+                for key in ("description", "og:title", "og:description", "og:image"):
+                    self.assertTrue(page.meta.get(key), key)
+                image = page.meta["og:image"]
+                self.assertTrue(image.startswith(BASE), image)
+                asset = local_path(ROOT / "index.html", image.removeprefix(BASE))
+                self.assertTrue(asset and asset.is_relative_to(ROOT) and asset.is_file(), image)
 
-if __name__=='__main__':unittest.main(verbosity=2)
+    def test_resume_is_latest_supplied_pdf(self):
+        data = RESUME.read_bytes()
+        self.assertTrue(data.startswith(b"%PDF-"))
+        self.assertEqual(hashlib.sha256(data).hexdigest(),
+                         "6093b3fc6432866889feffd42542f5cfd2017aaa5367a5bf20ad435e23cafd2d")
+        for path in PAGES:
+            downloads = [link["href"] for link in self.pages[path].links if "download" in link]
+            self.assertIn(RESUME, [local_path(path, href) for href in downloads], str(path))
+
+    def test_fun_vibe_opens_original_playground(self):
+        for path in PAGES:
+            destinations = {local_path(path, link["href"]) for link in self.pages[path].links}
+            self.assertIn(LEGACY, destinations, str(path))
+
+    def test_no_remote_runtime_dependencies(self):
+        styles = set()
+        for path in PAGES:
+            html = path.read_text(encoding="utf-8")
+            for marker in ("fonts.googleapis", "cdn.", "YOUR_"):
+                self.assertNotIn(marker, html, str(path))
+            for ref in self.pages[path].assets:
+                asset = local_path(path, ref)
+                self.assertIsNotNone(asset, f"{path} → {ref}")
+                if asset.suffix == ".css":
+                    styles.add(asset)
+        for css in styles:
+            text = css.read_text(encoding="utf-8")
+            for ref in re.findall(r'''url\(\s*["']?([^"')]+?)["']?\s*\)''', text):
+                if ref.startswith(("data:", "#")):
+                    continue
+                asset = local_path(css, ref)
+                self.assertTrue(asset and asset.is_relative_to(ROOT) and asset.is_file(), f"{css} → {ref}")
+
+    def test_no_generated_drift(self):
+        paths = [*PAGES, ROOT / "sitemap.xml"]
+        before = {path: path.read_bytes() for path in paths}
+        subprocess.run([sys.executable, "-B", str(ROOT / "scripts/build.py")], check=True)
+        for path in paths:
+            self.assertTrue(before[path] == path.read_bytes(), f"Rebuild changed {path}")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

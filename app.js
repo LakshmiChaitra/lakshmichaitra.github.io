@@ -105,7 +105,10 @@ function applyTheme() {
  if(effectsReady)renderSparks();
 }
 applyTheme();
-function switchMode(){window.location.assign(new URL('../',window.location.href).href);}
+function switchMode() {
+ try { sessionStorage.removeItem('portfolio-mode'); } catch {}
+ window.location.assign('../index.html');
+}
 themeToggle.addEventListener('click',switchMode);
 document.querySelector('#mode-prompt').addEventListener('click',switchMode);
 let surpriseIndex=0;
