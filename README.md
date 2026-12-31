@@ -1,6 +1,6 @@
 # P. Lakshmi Chaitra — Applied Mathematics & Machine Learning
 
-A static portfolio for GitHub Pages. The homepage opens on the lunar sunrise. Scroll from the lunar scene into Research, Projects, Education, Skills, Experience, Training, Certifications and Contact. Each project card opens its case study. The header links to About, Videos and the combined résumé.
+A static portfolio for GitHub Pages. The homepage opens on the lunar sunrise. Scroll from the lunar scene into Research, Projects, Education, Skills, Experience, Training, Certifications and Contact. Each project card opens its case study. The homepage header links to each section and the combined résumé. Video walkthroughs live in their case studies.
 
 ## Local preview
 
@@ -18,22 +18,20 @@ Open [the homepage](http://127.0.0.1:8770/). Fun Vibe opens the original [flower
 | --- | --- |
 | `scripts/templates/home.html`, `lunar.css`, `lunar.js` | Homepage scene and layout |
 | `assets/research/`, `assets/fonts/` | Lunar artwork, star field, planet mark and homepage typography |
-| `research.css`, `ink.css`, `reading-sky.css` | Original project cards, diagrams, video grid and background |
+| `research.css`, `ink.css`, `reading-sky.css` | Project cards, diagrams and night-sky background |
 | `scripts/templates/inner.html` | Shared page structure and links to the flower playground |
-| `research.js` | Mobile menu and interactive parity checks |
 | `scripts/build_profile.py`, `content/credentials.json`, `content/skills.json` | Education, work experience, training, credentials and skills |
 | `scripts/build.py`, `content/engineering-projects.json` | Page generator, reviewed project descriptions, diagrams and videos |
 | `Lakshmi_Chaitra_Resume.pdf` | Combined résumé with separate Research and Projects sections |
 | `playground/index.html`, `app.js`, `content.js` | Original flower portfolio and its links to the current site |
 | `scripts/check_site.py` | Route, metadata, asset, résumé, navigation and rebuild checks |
 
-The build generates the scrolling homepage, the four indexes, twelve case studies and the sitemap. Edit the landing scene in `scripts/templates/home.html`. Both the homepage and indexes use the same content renderers.
+The build generates the scrolling homepage, the three indexes, twelve case studies and the sitemap. Edit the landing scene in `scripts/templates/home.html`. Both the homepage and indexes use the same content renderers.
 
 ```sh
 python3 -B scripts/build.py
 python3 -B scripts/check_site.py
 node --check lunar.js
-node --check research.js
 ```
 
 The build and site tests use the Python standard library. The site runs directly from HTML, CSS, JavaScript and local assets. Navigation, study text and résumé access also work with JavaScript disabled. The homepage supports native scrolling and reduced motion. No WebGL context is required.

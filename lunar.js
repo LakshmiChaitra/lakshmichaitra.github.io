@@ -1,4 +1,20 @@
 (() => {
+  const menu = document.querySelector('.section-menu');
+  const closeMenu = () => { menu.open = false; };
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) closeMenu();
+  });
+  document.addEventListener('click', event => {
+    if (menu.open && !menu.contains(event.target)) closeMenu();
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      closeMenu();
+      menu.querySelector('summary').focus();
+    }
+  });
+  matchMedia('(max-width: 1079px)').addEventListener('change', closeMenu);
+
   const stage = document.querySelector('.stage');
   const light = navigator.connection?.saveData || navigator.deviceMemory <= 2;
   if (light) stage.classList.add('lightweight');

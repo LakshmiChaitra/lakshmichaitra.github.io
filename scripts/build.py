@@ -58,7 +58,6 @@ def svg(p):
    if i<2:s+=line(x+180,156,x+205,156)
  s+='</svg>';return s.replace('id="grid"', 'id="grid-'+p['slug']+'"').replace('url(#grid)', 'url(#grid-'+p['slug']+')')
 
-experiment='''<aside class="experiment" aria-labelledby="experiment-title"><div class="experiment-top"><span class="eyebrow">Parity checks</span><span class="small-label">Interactive study</span></div><h2 id="experiment-title">Find a flipped bit</h2><p>Flip a bit. Watch the adjacent parity checks change.</p><div class="bit-lab" data-bit-lab><div class="bit-row" role="group" aria-label="Toggle data bits">'''+''.join(f'<button class="bit" aria-label="Toggle bit {i+1}" aria-pressed="false" data-bit="{i}"><span class="bit-index">q{i+1}</span><span class="bit-value">0</span></button>' for i in range(5))+'''</div><div class="parity-row" aria-label="Parity checks">'''+''.join(f'<span class="parity" data-check="{i}">0</span>' for i in range(4))+'''</div><div class="readout"><span class="eyebrow">SYNDROME</span><output id="syndrome" aria-live="polite">0000</output><button class="reset-bits" type="button">Reset ↺</button></div><p class="lab-note" id="lab-note">All bits agree. No disagreement is detected.</p></div><p class="experiment-foot">Different error patterns can leave the same footprint. That’s where decoding begins.</p><a class="text-link" href="#method">Continue to the method ↓</a><noscript><p>Enable JavaScript to try the experiment. The full explanation is available in the case study.</p></noscript></aside>'''
 
 pipelines={
  'retaincart':('Customer and merchant workflow',['React storefront · cart + fit preferences','FastAPI · feature lookup + risk evaluation','Fit guidance · eligible incentive + shopper choice','Merchant workspace · margin, cart comparison + activity']),
@@ -134,14 +133,8 @@ SHELL = Template((ROOT / 'scripts/templates/inner.html').read_text())
 
 def page(title, description, route, body):
     prefix = '../' * route.count('/')
-    items = []
-    for name in ('About', 'Research', 'Projects', 'Videos'):
-        target = name.lower() + '/'
-        state = ' aria-current="page"' if target == route else ''
-        destination = 'videos/index.html' if name == 'Videos' else 'index.html#' + name.lower()
-        items.append(f'<a href="{prefix}{destination}"{state}>{name}</a>')
     return SHELL.substitute(title=E(title), description=E(description), canonical=BASE + route,
-                            nav=' '.join(items), prefix=prefix, body='\n'.join(line.rstrip() for line in body.splitlines()))
+                            prefix=prefix, body='\n'.join(line.rstrip() for line in body.splitlines()))
 
 
 def write_page(route, title, description, body):
@@ -266,8 +259,6 @@ def study(project, following):
             content = '<ul>' + ''.join(f'<li>{E(item)}</li>' for item in text) + '</ul>'
         else:
             content = f'<p>{text}</p>'
-        if anchor == 'question' and slug == 'quantum-decoder':
-            content += experiment
         if anchor == 'method' and slug in pipelines:
             content += method_steps(slug)
         if anchor == ('method' if slug in planned else 'data') and 'math' in project:
@@ -321,7 +312,6 @@ def card(project, prefix, anchor='', wide=False):
 
 
 def research_index(items, prefix='../', heading='h1'):
-    lab = experiment.replace('href="#method"', f'href="{prefix}projects/quantum-decoder/index.html#method"')
     return f'''<section class="wrap section" id="research">
       <div class="section-heading"><{heading}>Research</{heading}><p>Multilingual NLP, scientific machine learning<br>and model reliability.</p></div>
       <div class="project-grid feature-grid">
@@ -335,7 +325,6 @@ def research_index(items, prefix='../', heading='h1'):
           <div class="actions"><a class="text-link" href="{prefix}projects/secondguess/index.html">Read the research plan ↗</a>
           <a class="text-link" href="{prefix}projects/secondguess/index.html#video">Watch overview ▷</a></div></div>
       </article>
-      <div class="index-lab">{lab}</div>
     </section>'''
 
 
@@ -360,26 +349,6 @@ def projects_index(items, prefix='../', heading='h1'):
     </section>'''
 
 
-def video_index(studies):
-    cards = []
-    for project in studies:
-        slug = project['slug']
-        url = f'../projects/{slug}/index.html#video'
-        cards.append(f'''<article>
-          <a class="video-library-cover" href="{url}">
-            <img src="../assets/videos/{slug}-poster.jpg" width="1280" height="720" alt="" loading="lazy">
-            <h2>{E(project['name'])}</h2>
-          </a>
-          <p>{E(project['status'])}</p><span>{duration(slug)} · Indian-English narration · captions</span>
-          <p><a class="text-link" href="{url}">Watch overview ▷</a></p>
-        </article>''')
-    return f'''<div class="wrap"><header class="case-hero">
-      <p class="eyebrow">Project explainers</p><h1>Ideas, explained.</h1>
-      <p class="case-thesis">Research, applications and things I’ve built.</p>
-      <p class="case-overview">Short narrated overviews with captions and transcripts.</p>
-    </header><div class="video-library">{''.join(cards)}</div></div>'''
-
-
 def build():
     from build_profile import profile_content
     engineering = json.loads((ROOT / 'content/engineering-projects.json').read_text())
@@ -393,12 +362,14 @@ def build():
         projects_index(items, prefix='', heading='h2'),
         profile_content(prefix='', heading='h2', skills_after_education=True),
     ]
-    (ROOT / 'index.html').write_text(homepage.substitute(sections='\n'.join(sections)), encoding='utf-8')
+    section_links = '\n'.join(f'<a href="#{name.lower()}">{name}</a>' for name in
+                              ('About', 'Education', 'Skills', 'Experience', 'Training', 'Certifications', 'Contact'))
+    (ROOT / 'index.html').write_text(homepage.substitute(
+        sections='\n'.join(sections), section_links=section_links), encoding='utf-8')
     write_page('research/', 'Research', 'Language identification, quantum decoding and model reliability.', research_index(items))
     write_page('projects/', 'Projects', 'Applied machine learning, interactive software and client websites.', projects_index(items))
     write_page('about/', 'About', 'Education, research interests, internships, skills and contact details.', profile_content())
-    write_page('videos/', 'Project videos', 'Narrated portfolio walkthroughs with captions and transcripts.', video_index(studies))
-    routes = ['', 'about/', 'research/', 'projects/', 'videos/']
+    routes = ['', 'about/', 'research/', 'projects/']
     for index, project in enumerate(studies):
         route = f'projects/{project["slug"]}/'
         following = studies[(index + 1) % len(studies)]
@@ -406,7 +377,7 @@ def build():
         routes.append(route)
     entries = ''.join(f'  <url><loc>{BASE}{route}</loc></url>\n' for route in routes)
     (ROOT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n')
-    print(f'Built the homepage, four indexes and {len(studies)} case studies.')
+    print(f'Built the homepage, three indexes and {len(studies)} case studies.')
 
 
 if __name__ == '__main__':

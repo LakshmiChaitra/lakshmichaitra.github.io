@@ -67,7 +67,7 @@ def profile_content(prefix='../', heading='h1', skills_after_education=False):
     profile.append(section('certifications', 'Certifications &amp; courses', 'credential-grid', certs))
     profile.append(f'''<section class="contact-section" id="contact"><div class="wrap contact-layout"><div>
       <h2>Contact</h2><a class="contact-email" href="mailto:chaitracollege@gmail.com">chaitracollege@gmail.com ↗</a></div>
-      <div class="contact-links"><a href="{prefix}Lakshmi_Chaitra_Resume.pdf?v=20261231" download>Résumé ↓</a>
+      <div class="contact-links"><a href="{prefix}Lakshmi_Chaitra_Resume.pdf?v=fbeaa70e7d" download>Résumé ↓</a>
       <a href="https://github.com/LakshmiChaitra">GitHub ↗</a><a href="https://linkedin.com/in/chaitra-p-717157442">LinkedIn ↗</a></div>
     </div></section>''')
     return '\n'.join(profile)

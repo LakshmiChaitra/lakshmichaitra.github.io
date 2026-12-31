@@ -22,7 +22,7 @@ APPLICATIONS = {
     "midnight-castle", "stackspace", "anusha-art-academy", "fashion-queen",
 }
 CASES = sorted((ROOT / "projects").glob("*/index.html"))
-PAGES = [ROOT / "index.html", ROOT / "about/index.html", RESEARCH, PROJECTS, VIDEOS, *CASES]
+PAGES = [ROOT / "index.html", ROOT / "about/index.html", RESEARCH, PROJECTS, *CASES]
 
 
 def canonical(path):
@@ -57,7 +57,7 @@ class Page(HTMLParser):
         if tag == "html":
             self.lang = attr.get("lang")
         if tag == "meta":
-            self.meta[attr.get("name", attr.get("property"))] = attr.get("content")
+            self.meta[attr.get("name") or attr.get("property") or attr.get("http-equiv")] = attr.get("content")
         if tag == "link" and attr.get("rel") == "canonical":
             self.canonical = attr["href"]
             return
@@ -78,21 +78,34 @@ class Page(HTMLParser):
 class SiteChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pages = {path: Page(path) for path in [*PAGES, LEGACY]}
+        cls.pages = {path: Page(path) for path in [*PAGES, LEGACY, VIDEOS]}
 
     def test_all_case_routes_present(self):
-        self.assertEqual(len(PAGES), 17)
+        self.assertEqual(len(PAGES), 16)
         self.assertTrue((ROOT / ".nojekyll").is_file())
         self.assertTrue(LEGACY.is_file())
         self.assertEqual({p.parent.name for p in CASES}, STUDIES | APPLICATIONS)
         self.assertEqual(self.pages[RESEARCH].case_links(), STUDIES)
         self.assertEqual(self.pages[PROJECTS].case_links(), APPLICATIONS)
-        self.assertEqual(self.pages[VIDEOS].case_links(), STUDIES | APPLICATIONS)
         sitemap = ET.parse(ROOT / "sitemap.xml")
         self.assertCountEqual(
             [entry.text for entry in sitemap.findall(".//{*}loc")],
             [canonical(path) for path in PAGES],
         )
+
+    def test_project_videos_stay_with_their_cases(self):
+        for path in CASES:
+            page = self.pages[path]
+            self.assertIn("video", page.ids)
+            self.assertIn("video", page.tags)
+            self.assertIn("track", page.tags)
+        for path in PAGES:
+            page = self.pages[path]
+            self.assertNotIn(VIDEOS, [local_path(path, a["href"]) for a in page.links])
+            self.assertNotIn("experiment-title", page.ids)
+        target = "../index.html#projects"
+        self.assertEqual(self.pages[VIDEOS].meta.get("refresh"), "0;url=" + target)
+        self.assertIn(target, [a["href"] for a in self.pages[VIDEOS].links])
 
     def test_homepage_reading_order(self):
         homepage = self.pages[ROOT / "index.html"]
@@ -132,11 +145,11 @@ class SiteChecks(unittest.TestCase):
                 asset = local_path(ROOT / "index.html", image.removeprefix(BASE))
                 self.assertTrue(asset and asset.is_relative_to(ROOT) and asset.is_file(), image)
 
-    def test_resume_is_latest_supplied_pdf(self):
+    def test_portfolio_resume_downloads(self):
         data = RESUME.read_bytes()
         self.assertTrue(data.startswith(b"%PDF-"))
         self.assertEqual(hashlib.sha256(data).hexdigest(),
-                         "6093b3fc6432866889feffd42542f5cfd2017aaa5367a5bf20ad435e23cafd2d")
+                         "fbeaa70e7d28cd1f51305bf71b80e8466966bff017e549df0accb72c5beed615")
         for path in PAGES:
             downloads = [link["href"] for link in self.pages[path].links if "download" in link]
             self.assertIn(RESUME, [local_path(path, href) for href in downloads], str(path))
